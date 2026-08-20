@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07142b" />
+    <title>Vault — Personal Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"
+          ><span class="brand-mark">V</span><span>vault</span></a
+        >
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <span>⌂</span> Overview
+          </button>
+          <button class="nav-item" data-view="transactions">
+            <span>⇄</span> Transactions
+          </button>
+          <button class="nav-item" data-view="budget">
+            <span>◴</span> Budget plan
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="secure-note">
+            <span>✦</span>
+            <p>
+              <strong>Your money stays yours.</strong> Data is saved privately
+              in this browser.
+            </p>
+          </div>
+          <button class="profile">
+            <span class="avatar">AM</span
+            ><span
+              ><strong>Alex Mitchell</strong
+              ><small>Personal account</small></span
+            ><span class="dots">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="welcome">
+            <p class="eyebrow">SATURDAY, JUNE 30</p>
+            <h1 id="page-title">Good morning, Alex <span>✦</span></h1>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" aria-label="Notifications">
+              ♧<i></i></button
+            ><button class="add-button" id="open-transaction">
+              <span>+</span> Add transaction
+            </button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="hero-grid">
+            <article class="balance-card">
+              <div class="card-head">
+                <span class="eyebrow">TOTAL BALANCE</span
+                ><button class="more" aria-label="More options">•••</button>
+              </div>
+              <h2 id="total-balance">$12,822.10</h2>
+              <p class="positive">
+                <span>↗</span> 12.4% <small>vs. last month</small>
+              </p>
+              <div class="account-row">
+                <span class="account-icon card-icon">▣</span
+                ><span
+                  ><small>Primary card</small><strong>•••• 8421</strong></span
+                ><b id="card-balance">$5,300.00</b>
+              </div>
+              <div class="account-row">
+                <span class="account-icon cash-icon">$</span
+                ><span
+                  ><small>Cash & savings</small
+                  ><strong>Emergency fund</strong></span
+                ><b id="cash-balance">$7,522.10</b>
+              </div>
+            </article>
+            <article class="monthly-card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">JUNE 2026</span>
+                  <h3>Monthly budget</h3>
+                </div>
+                <button class="month-switch">Jun <span>⌄</span></button>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut" id="budget-donut">
+                  <div>
+                    <strong id="budget-percent">62%</strong><small>spent</small>
+                  </div>
+                </div>
+                <div class="donut-copy">
+                  <strong id="spent-amount">$3,240</strong
+                  ><span>spent of <b id="budget-limit">$5,200</b></span>
+                  <p><i></i><span id="remaining-amount">$1,960 left</span></p>
+                </div>
+              </div>
+              <div class="budget-bar"><span style="width: 62%"></span></div>
+              <div class="budget-labels">
+                <span>On track</span><span>38% remaining</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR MONEY</span>
+              <h2>At a glance</h2>
+            </div>
+            <button class="text-button" data-view="budget">
+              View budget <span>→</span>
+            </button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card income">
+              <span class="stat-icon">↗</span
+              ><span class="eyebrow">INCOME</span>
+              <h3 id="income-total">$8,500</h3>
+              <p>+8% <small>vs. May</small></p>
+              <svg viewBox="0 0 120 35" aria-hidden="true">
+                <path
+                  d="M1 29 C18 25 17 32 30 22 S47 29 58 19 S75 25 86 11 S103 23 119 3"
+                />
+              </svg>
+            </article>
+            <article class="stat-card spending">
+              <span class="stat-icon">↘</span
+              ><span class="eyebrow">SPENDING</span>
+              <h3 id="spending-total">$3,240</h3>
+              <p>−12% <small>vs. May</small></p>
+              <svg viewBox="0 0 120 35" aria-hidden="true">
+                <path
+                  d="M1 28 C10 10 20 31 30 16 S45 8 55 20 S70 3 80 14 S95 7 105 19 S113 8 119 5"
+                />
+              </svg>
+            </article>
+            <article class="stat-card savings">
+              <span class="stat-icon">◎</span
+              ><span class="eyebrow">SAVINGS RATE</span>
+              <h3 id="savings-rate">62%</h3>
+              <p>Great progress <small>this month</small></p>
+              <div class="mini-ring"><span></span></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel activity-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">ACTIVITY</span>
+                  <h2>Recent transactions</h2>
+                </div>
+                <button class="text-button" data-view="transactions">
+                  See all <span>→</span>
+                </button>
+              </div>
+              <div class="transaction-list" id="recent-transactions"></div>
+            </article>
+            <article class="panel category-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">SPENDING</span>
+                  <h2>Top categories</h2>
+                </div>
+                <button class="more">•••</button>
+              </div>
+              <div id="categories" class="category-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="transactions" class="view">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="eyebrow">MONEY MOVEMENT</span>
+              <h2>Transactions</h2>
+              <p>Every entry is stored only in your browser.</p>
+            </div>
+            <button class="add-button" id="open-transaction-2">
+              <span>+</span> Add transaction
+            </button>
+          </div>
+          <article class="panel transaction-page-panel">
+            <div class="filter-row">
+              <label class="search"
+                ><span>⌕</span
+                ><input
+                  id="transaction-search"
+                  type="search"
+                  placeholder="Search transactions" /></label
+              ><select id="type-filter">
+                <option value="all">All types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expenses</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Transaction</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th class="amount-cell">Amount</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="transaction-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="budget" class="view">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="eyebrow">JUNE 2026</span>
+              <h2>Budget plan</h2>
+              <p>Based on your personal-budget workbook categories.</p>
+            </div>
+            <button class="add-button" id="open-budget">
+              <span>+</span> Add category
+            </button>
+          </div>
+          <div class="budget-summary">
+            <article>
+              <span class="eyebrow">PLANNED</span
+              ><strong id="planned-budget">$5,200</strong>
+            </article>
+            <article>
+              <span class="eyebrow">SPENT</span
+              ><strong id="summary-spent">$3,240</strong>
+            </article>
+            <article>
+              <span class="eyebrow">AVAILABLE</span
+              ><strong id="summary-available">$1,960</strong>
+            </article>
+          </div>
+          <div id="budget-categories" class="budget-category-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="transaction-modal">
+      <form id="transaction-form" method="dialog">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">NEW ENTRY</span>
+            <h2>Add transaction</h2>
+          </div>
+          <button class="close" type="button" aria-label="Close">×</button>
+        </div>
+        <label
+          >Description<input
+            required
+            name="name"
+            placeholder="e.g. Grocery run"
+        /></label>
+        <div class="form-grid">
+          <label
+            >Amount<input
+              required
+              name="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00" /></label
+          ><label
+            >Type<select name="type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select></label
+          >
+        </div>
+        <div class="form-grid">
+          <label
+            >Category<select
+              name="category"
+              id="category-select"
+            ></select></label
+          ><label
+            >Date<input required name="date" type="date" value="2026-06-30"
+          /></label>
+        </div>
+        <button class="submit" type="submit">Save transaction</button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
