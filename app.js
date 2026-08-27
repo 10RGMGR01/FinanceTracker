@@ -1,6 +1,6 @@
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "USD",
+  currency: "IDR",
 });
 const groups = {
   Home: ["Mortgage", "Insurance", "Repairs", "Services", "Utilities"],
